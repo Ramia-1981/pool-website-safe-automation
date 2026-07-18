@@ -1,0 +1,20 @@
+{
+  "name": "pool-website-safe-automation",
+  "version": "1.0.0",
+  "description": "Safe and non-destructive UI automation testing project for the Pool website using Playwright.",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test:smoke",
+    "test:smoke": "playwright test tests/pool-homepage.spec.js tests/pool-navigation.spec.js --workers=1",
+    "test:defect": "playwright test tests/pool-map-links.spec.js --workers=1",
+    "test:report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "Ramiah Abu Dayeh",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.1"
+  }
+}
