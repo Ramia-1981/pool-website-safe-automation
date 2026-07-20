@@ -1,16 +1,17 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage.js';
+import { homepageNavigationItems } from '../data/navigationData.js';
 import { skipIfSecurityVerification } from '../utils/security-verification.js';
 
 test.describe('Pool Website - Safe Homepage Tests', () => {
   let homePage;
 
-  test.beforeEach(async ({ page }, testInfo) => {
+  test.beforeEach(async ({ page }) => {
     homePage = new HomePage(page);
 
     const response = await homePage.open();
 
-    await skipIfSecurityVerification(page, testInfo);
+    await skipIfSecurityVerification(page);
 
     expect(
       response,
@@ -25,22 +26,13 @@ test.describe('Pool Website - Safe Homepage Tests', () => {
     await expect(homePage.body).toBeVisible();
   });
 
-  test('TC_01 - Homepage loads successfully', async ({ page }) => {
+  test('Homepage loads successfully', async ({ page }) => {
     await expect(page).toHaveURL(/pool\.org\.il/);
     await expect(homePage.body).toBeVisible();
   });
 
-  test('TC_02 - Main navigation items are visible', async () => {
-    const navigationItems = [
-      'רכישת ביטוח חובה',
-      'ביטול פוליסה קיימת',
-      'שירות לקוחות',
-      'מוקד וסניפי הפול',
-      'תביעות',
-      'שאלות נפוצות',
-    ];
-
-    for (const item of navigationItems) {
+  test('Main navigation items are visible', async () => {
+    for (const item of homepageNavigationItems) {
       const navigationLink = homePage.navigationLink(item);
 
       await expect(
@@ -50,7 +42,7 @@ test.describe('Pool Website - Safe Homepage Tests', () => {
     }
   });
 
-  test('TC_03 - Header action buttons are visible', async () => {
+  test('Header action buttons are visible', async () => {
     await expect(
       homePage.personalAreaButton,
       'Personal area button should be visible'

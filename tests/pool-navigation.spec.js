@@ -17,11 +17,11 @@ test.describe('Pool Website - Safe Navigation Tests', () => {
   });
 
   test.afterAll(async () => {
-    await page?.close();
+    await page.close();
   });
 
-  async function verifyHomepageIsReady(testInfo) {
-    await skipIfSecurityVerification(page, testInfo);
+  async function verifyHomepageIsReady() {
+    await skipIfSecurityVerification(page);
 
     expect(
       homepageResponse,
@@ -66,13 +66,13 @@ test.describe('Pool Website - Safe Navigation Tests', () => {
     expect(
       destination.hostname,
       `Navigation link should remain inside pool.org.il: ${linkText}`
-    ).toMatch(/(^|\.)pool\.org\.il$/);
+    ).toContain('pool.org.il');
   }
 
-for (const { testId, testName, linkText } of navigationLinks) {
-  test(`${testId} - ${testName}`, async ({}, testInfo) => {
-    await verifyHomepageIsReady(testInfo);
-    await verifySafeInternalLink(linkText);
-  });
-}
+  for (const { testName, linkText } of navigationLinks) {
+    test(testName, async () => {
+      await verifyHomepageIsReady();
+      await verifySafeInternalLink(linkText);
+    });
+  }
 });

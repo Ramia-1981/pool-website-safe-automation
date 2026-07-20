@@ -1,6 +1,6 @@
-# Software Test Report (STR)
+# Software Test Report
 
-## Pool Website Safe Automation Testing
+## Pool Website Safe Automation
 
 ---
 
@@ -12,159 +12,181 @@
 | Project Name | Pool Website Safe Automation |
 | System Under Test | The Pool Public Website |
 | Website URL | https://pool.org.il/ |
-| Report Version | 1.0 |
-| Execution Date | 18 July 2026 |
+| Report Version | 2.0 |
+| Report Date | 20 July 2026 |
 | Tester | Ramiah Abu Dayeh |
 | Testing Level | System Testing |
 | Testing Type | UI Automation Testing |
-| Testing Approach | Black Box Testing |
-| Automation Tool | Playwright |
+| Automation Framework | Playwright |
 | Programming Language | JavaScript |
 | Browser | Chromium |
 | Development Environment | Visual Studio Code |
 | Operating System | Windows |
 | Architecture | Page Object Model |
-| Test Design Technique | Data-Driven Testing |
+| Test Design | Data-Driven Testing |
 | Execution Mode | Sequential |
 | Workers | 1 |
 
 ---
 
-## 2. Executive Summary
+## 2. Project Purpose
 
-This report presents the results of a safe and non-destructive UI automation testing project performed on the public Pool website.
+This is an independent learning and portfolio project.
 
-The automation was designed to validate essential homepage components, internal navigation links, and branch map-navigation functionality without modifying production data.
+The project was not requested by the company and is not an official company testing project.
 
-The project uses Playwright with JavaScript and follows professional automation practices, including:
+It was created to:
 
-- Page Object Model architecture
-- Data-Driven Testing
-- Sequential execution
-- One-worker execution
-- HTML reporting
-- Screenshot capture on failure
-- Trace retention on failure
-- Security Verification detection
-- Expected-failure handling for known defects
-
-The official Smoke Suite completed successfully with six passed tests and no unexpected failures.
-
-A separate Known Defect Suite confirmed that the branches page does not provide valid Waze or Google Maps navigation links.
+- Practice Playwright automation.
+- Apply the material learned during QA studies.
+- Improve JavaScript automation skills.
+- Practice Page Object Model.
+- Practice Data-Driven Testing.
+- Build a professional QA portfolio.
+- Demonstrate safe and non-destructive testing.
 
 ---
 
-## 3. Test Objectives
+## 3. Executive Summary
 
-The main objectives were:
+Safe UI automation tests were performed on selected public areas of the Pool website.
+
+The automation validates:
+
+- Homepage availability.
+- Main navigation visibility.
+- Header action buttons.
+- Important internal navigation links.
+- Waze and Google Maps links on the branches page.
+
+The official Smoke Suite completed successfully:
+
+```text
+6 passed
+0 failed
+```
+
+A separate test reproduced one known defect:
+
+```text
+Map navigation links found: 0
+```
+
+No unexpected automation failures remained.
+
+---
+
+## 4. Test Objectives
+
+The objectives of the automation project were:
 
 1. Verify that the homepage loads successfully.
-2. Verify that essential navigation elements are visible.
-3. Verify that important header action buttons are visible.
-4. Validate that internal navigation links contain valid URLs.
-5. Confirm that internal links remain within the `pool.org.il` domain.
-6. Detect missing Waze or Google Maps links on the branches page.
-7. Prevent Security Verification pages from being reported as functional defects.
-8. Execute all tests safely without modifying production information.
+2. Verify that the homepage returns a valid response.
+3. Verify that important navigation items are visible.
+4. Verify that important header buttons are visible.
+5. Validate selected internal navigation links.
+6. Confirm that navigation links remain inside the Pool domain.
+7. Check for Waze or Google Maps links on the branches page.
+8. Handle website Security Verification without bypassing it.
+9. Run tests without modifying production data.
 
 ---
 
-## 4. Test Scope
+## 5. Test Scope
 
-### 4.1 In Scope
+### 5.1 In Scope
 
 The following areas were included:
 
-- Homepage availability
-- Homepage response validation
-- Main navigation menu
-- Header action buttons
-- Frequently Asked Questions link
-- Branches and Service Centers link
-- Existing Policy Cancellation link
-- Branch map-navigation links
-- Security Verification detection
-- Known defect validation
+- Homepage loading.
+- Homepage response validation.
+- Main navigation menu.
+- Header action buttons.
+- Frequently Asked Questions link.
+- Branches and Service Centers link.
+- Existing Policy Cancellation link.
+- Branches page heading.
+- Waze and Google Maps links.
+- Security Verification detection.
 
-### 4.2 Out of Scope
+### 5.2 Out of Scope
 
-The following activities were intentionally excluded:
+The following activities were excluded:
 
-- Form submission
-- Insurance policy purchasing
-- Insurance policy cancellation
-- Customer login
-- Customer account testing
-- Production data creation
-- Production data modification
-- Production data deletion
-- File uploads
-- Payment processing
-- Load testing
-- Stress testing
-- Security penetration testing
-- Security-control bypassing
+- Customer login.
+- Form submission.
+- Insurance purchasing.
+- Insurance cancellation.
+- Customer account testing.
+- Production data creation.
+- Production data modification.
+- Production data deletion.
+- Payments.
+- File uploads.
+- Load testing.
+- Stress testing.
+- Penetration testing.
+- Security-control bypassing.
 
 ---
 
-## 5. Safety Controls
+## 6. Safety Approach
 
-The following controls were applied to minimize impact on the production website:
+The project was designed for safe testing of a public production website.
 
-- Only public website pages were tested.
+The following controls were used:
+
+- Only public pages were tested.
 - No customer credentials were used.
 - No forms were submitted.
-- No records were created, modified, or deleted.
-- Tests were executed with one worker.
-- Navigation tests were executed sequentially.
-- Repeated page openings were reduced through Page Object Model reuse.
-- Security Verification pages were classified as Blocked or Skipped.
-- The automation did not attempt to bypass website security mechanisms.
+- No production records were created.
+- No production records were modified.
+- No production records were deleted.
+- Parallel execution was disabled.
+- One Playwright worker was used.
+- Tests were separated into Smoke and Known Defect suites.
+- The automation does not bypass Security Verification.
 
 ---
 
-## 6. Automation Architecture
+## 7. Automation Structure
 
-### 6.1 Page Object Model
+### 7.1 Page Object Model
 
-Reusable page locators and page actions were separated from the test files.
+Page elements and reusable actions are stored inside page classes.
 
 | Page Object | Responsibility |
 |---|---|
-| `HomePage.js` | Homepage navigation, header buttons, and internal links |
-| `BranchesPage.js` | Branches page heading and map-navigation links |
+| `HomePage.js` | Homepage URL, body, navigation links and header buttons |
+| `BranchesPage.js` | Branches page URL, heading and map-navigation links |
 
-### 6.2 Data-Driven Testing
+### 7.2 Data-Driven Testing
 
-Navigation test data is stored in:
+Navigation data is stored in:
 
-`data/navigationData.js`
+```text
+data/navigationData.js
+```
 
-The following test cases are generated from structured test data:
+The data file contains:
 
-- TC_04
-- TC_05
-- TC_06
+- Navigation test names.
+- Website link text.
+- Homepage navigation items.
 
-This design reduces code duplication and improves maintainability.
+The test logic is separated from the test data to reduce duplicated code.
 
-### 6.3 Security Verification Utility
+### 7.3 Security Verification Handling
 
-The utility:
+The project checks the page title and visible page text for common Security Verification messages.
 
-`utils/security-verification.js`
+When Security Verification is detected, the affected test is skipped.
 
-detects common security-verification indicators.
-
-When website protection blocks automation, the affected test is classified as:
-
-`Blocked / Skipped`
-
-This prevents false functional failures.
+The project does not attempt to bypass the website security mechanism.
 
 ---
 
-## 7. Test Environment
+## 8. Test Environment
 
 | Component | Configuration |
 |---|---|
@@ -172,243 +194,320 @@ This prevents false functional failures.
 | Playwright Version | 1.61.1 |
 | Programming Language | JavaScript |
 | Module System | ES Modules |
-| Browser | Playwright-managed Chromium |
+| Browser | Chromium |
 | IDE | Visual Studio Code |
 | Platform | Windows |
-| Test Workers | 1 |
+| Workers | 1 |
 | Parallel Execution | Disabled |
-| Reporter | List and HTML |
+| Automatic Retries | Disabled |
+| Console Reporter | Enabled |
+| HTML Reporter | Enabled |
+| JSON Reporter | Enabled |
 | Screenshot | Only on failure |
 | Trace | Retained on failure |
 | Video | Disabled |
 
 ---
 
-## 8. Test Case Inventory
+## 9. Test Inventory
 
-| Test ID | Test Scenario | Suite | Expected Result |
-|---|---|---|---|
-| TC_01 | Homepage loads successfully | Smoke | Homepage returns a successful response and is visible |
-| TC_02 | Main navigation items are visible | Smoke | Required navigation items are displayed |
-| TC_03 | Header action buttons are visible | Smoke | Required header buttons are displayed |
-| TC_04 | Frequently Asked Questions link is available | Navigation | Link is visible and contains a valid internal URL |
-| TC_05 | Branches and Service Centers link is available | Navigation | Link is visible and contains a valid internal URL |
-| TC_06 | Existing Policy Cancellation link is available | Navigation | Link is visible and contains a valid internal URL |
-| TC_07 | Branch page contains valid Waze or Google Maps links | Known Defect | At least one valid map-navigation link is available |
+### Homepage Tests
+
+| Test Scenario | Expected Result |
+|---|---|
+| Homepage loads successfully | The homepage loads and displays visible content |
+| Main navigation items are visible | All required navigation items are visible |
+| Header action buttons are visible | The required header buttons are visible |
+
+### Navigation Tests
+
+| Test Scenario | Expected Result |
+|---|---|
+| Frequently Asked Questions link is available | The link is visible and has a valid internal URL |
+| Branches and Service Centers link is available | The link is visible and has a valid internal URL |
+| Existing Policy Cancellation link is available | The link is visible and has a valid internal URL |
+
+### Branch Map Links Test
+
+| Test Scenario | Expected Result |
+|---|---|
+| Branch page contains valid Waze or Google Maps links | At least one supported map-navigation link is available |
 
 ---
 
-## 9. Execution Results
+## 10. Test Validation
 
-### 9.1 Official Smoke Suite
+### Homepage Validation
 
-Command:
+The automation validates that:
 
-`npm run test:smoke`
+- The homepage returns a response.
+- The response is successful.
+- The page body is visible.
+- The browser remains on the Pool website.
+
+### Navigation Validation
+
+Each selected navigation link is checked to confirm that:
+
+- The link is visible.
+- The link contains an `href`.
+- The `href` is not empty.
+- The `href` is not only `#`.
+- The destination contains `pool.org.il`.
+
+### Map-Link Validation
+
+The branches page is checked for links containing:
+
+- `waze.com`
+- `google.com/maps`
+- `maps.google`
+- `goo.gl/maps`
+
+---
+
+## 11. Execution Results
+
+### 11.1 Smoke Suite
+
+Execution command:
+
+```bash
+npm run test:smoke
+```
 
 Result:
 
 | Metric | Result |
 |---|---:|
-| Total Smoke Tests | 6 |
+| Total Tests | 6 |
 | Passed | 6 |
 | Failed | 0 |
 | Skipped | 0 |
 | Unexpected Failures | 0 |
-| Execution Duration | 8.8 seconds |
-| Status | Passed |
+| Execution Duration | 16.2 seconds |
+| Final Status | Passed |
 
-### 9.2 Known Defect Suite
+Console result:
 
-Command:
+```text
+6 passed (16.2s)
+```
 
-`npm run test:defect`
+### 11.2 Known Defect Test
+
+Execution command:
+
+```bash
+npm run test:defect
+```
 
 Result:
 
 | Metric | Result |
 |---|---:|
-| Total Known Defect Tests | 1 |
-| Known Defects Detected | 1 |
+| Total Tests | 1 |
+| Known Defects Reproduced | 1 |
 | Unexpected Failures | 0 |
-| Execution Duration | 4.5 seconds |
-| Status | Expected Failure Detected |
+| Execution Duration | 4.7 seconds |
+| Final Status | Known Defect Reproduced |
 
-### 9.3 Combined Execution Observation
+Console result:
 
-During a combined execution of all seven tests, the production website activated Security Verification after repeated automated visits.
+```text
+Map navigation links found: 0
+1 passed (4.7s)
+```
 
-Observed result:
+Playwright reports the test as passed because the expected known defect was reproduced.
 
-| Metric | Result |
-|---|---:|
-| Passed | 3 |
-| Blocked / Skipped | 4 |
-| Unexpected Failures | 0 |
-
-This combined result was not used as the official functional result because the skipped tests were blocked by the website security mechanism rather than failing functionally.
-
-The Smoke Suite and Known Defect Suite were therefore executed separately.
+This does not mean that the website functionality passed.
 
 ---
 
-## 10. Detailed Test Results
+## 12. Detailed Test Results
 
-| Test ID | Test Scenario | Final Status | Notes |
-|---|---|---|---|
-| TC_01 | Homepage loads successfully | Passed | Homepage response and page body validated |
-| TC_02 | Main navigation items are visible | Passed | All required navigation items were visible |
-| TC_03 | Header action buttons are visible | Passed | Both required header actions were visible |
-| TC_04 | Frequently Asked Questions link is available | Passed | Valid internal URL detected |
-| TC_05 | Branches and Service Centers link is available | Passed | Valid internal URL detected |
-| TC_06 | Existing Policy Cancellation link is available | Passed | Valid internal URL detected |
-| TC_07 | Branch page contains valid Waze or Google Maps links | Known Defect | Zero valid Waze or Google Maps links detected |
+| Test Scenario | Result | Notes |
+|---|---|---|
+| Homepage loads successfully | Passed | Homepage response and page body were validated |
+| Main navigation items are visible | Passed | All required items were visible |
+| Header action buttons are visible | Passed | Both required buttons were visible |
+| Frequently Asked Questions link is available | Passed | Valid internal link detected |
+| Branches and Service Centers link is available | Passed | Valid internal link detected |
+| Existing Policy Cancellation link is available | Passed | Valid internal link detected |
+| Branch page contains valid Waze or Google Maps links | Known Defect | Zero supported map links were detected |
 
 ---
 
-## 11. Known Defect Summary
+## 13. Known Defect Summary
 
-### DEFECT-001: Missing Map-Navigation Links
+### Missing Waze or Google Maps Navigation Links
 
 | Field | Details |
 |---|---|
-| Test ID | TC_07 |
+| Defect ID | DEFECT-001 |
 | Area | Branches and Service Centers |
+| Defect Type | Functional / Usability |
 | Severity | Medium |
 | Priority | Medium |
-| Status | Open / Known Defect |
+| Status | Open |
 | Detection Method | Automated UI Test |
-| Actual Result | Zero Waze or Google Maps links were found |
-| Expected Result | Branch addresses should provide a valid navigation link |
+| Expected Result | At least one supported map link is available |
+| Actual Result | Zero Waze or Google Maps links were detected |
 
 Automation evidence:
 
-`Map navigation links found: 0`
+```text
+Map navigation links found: 0
+```
 
-The test is marked as an expected failure so the defect remains visible without being classified as an unexpected framework failure.
+More information is available in:
+
+```text
+reports/Known-Defects.md
+```
 
 ---
 
-## 12. Entry Criteria
+## 14. Entry Criteria
 
 Testing started after confirming that:
 
 - The public website was accessible.
-- Playwright was installed successfully.
-- Chromium was installed successfully.
-- The automation project was configured.
-- The test files were recognized by Playwright.
-- The tests were limited to safe public functionality.
-- No production data modification was required.
+- Playwright was installed.
+- Chromium was installed.
+- The project configuration was valid.
+- All test files were recognized by Playwright.
+- Tests were limited to safe public functionality.
+- No production-data modification was required.
 
 ---
 
-## 13. Exit Criteria
+## 15. Exit Criteria
 
-The execution was considered complete when:
+Testing was considered complete when:
 
 - All six Smoke Tests passed.
 - No unexpected automation failures remained.
-- The known defect was reproduced and documented.
-- Security Verification was handled as Blocked or Skipped.
-- HTML reports were generated.
-- Screenshots and traces were configured for failures.
-- The project documentation was completed.
+- The map-links defect was reproduced.
+- The defect was documented.
+- The HTML and JSON reporters were configured.
+- The project documentation was updated.
+- The project code contained no unnecessary fixed timeouts.
+- Test data and page locators were stored in the appropriate locations.
 
 All defined exit criteria were met.
 
 ---
 
-## 14. Risks and Limitations
+## 16. Risks and Limitations
 
-### Production Security Verification
+### Security Verification
 
-The production website may activate Security Verification after repeated automated requests.
+The production website may activate Security Verification after repeated automated visits.
 
-Impact:
+Possible effects:
 
-- Some test cases may be temporarily blocked.
-- Combined execution may produce skipped results.
-- Individual suites may need to be executed separately.
+- Tests may be skipped.
+- Test execution may require a waiting period.
+- Suites may need to be executed separately.
 
 Mitigation:
 
 - Use one worker.
 - Disable parallel execution.
-- Run suites separately.
-- Avoid repeated unnecessary executions.
-- Never bypass the website security mechanism.
+- Avoid repeated unnecessary runs.
+- Run Smoke and Known Defect suites separately.
+- Do not bypass website security.
 
-### Production Environment Dependency
+### Production Environment
 
-The tests depend on the availability and response time of the public production website.
+The automation depends on:
 
-Temporary network or server issues may affect execution results.
+- Website availability.
+- Network availability.
+- Production response time.
+- Current website content.
+- Current page structure.
 
-### Dynamic Website Content
+### Website Changes
 
-Future changes to page text, structure, or URLs may require locator or test-data updates.
+Changes to website text, links or page structure may require updates to:
 
----
-
-## 15. Final Assessment
-
-The automation project successfully validated the selected public website functionality.
-
-The official Smoke Suite result was:
-
-`6 Passed, 0 Failed`
-
-The Known Defect Suite successfully reproduced one known functional issue:
-
-`Missing Waze or Google Maps navigation links`
-
-No unexpected automation failures remained.
-
-The project is technically structured, maintainable, non-destructive, and suitable for instructor review and professional portfolio presentation.
+- Locators.
+- Test data.
+- Page Object Model methods.
 
 ---
 
-## 16. Recommendations
+## 17. Final Assessment
 
-1. Add valid Waze or Google Maps links to branch addresses.
-2. Provide a dedicated Test or Staging environment for expanded automation.
-3. Use stable test identifiers for important website elements.
-4. Keep production automation limited to safe and read-only scenarios.
-5. Continue separating Smoke Tests from Known Defect Tests.
-6. Execute automation at controlled intervals to avoid Security Verification.
-7. Re-run TC_07 after the map-navigation defect is fixed.
+The project successfully validated the selected public areas of the Pool website.
+
+Final results:
+
+```text
+Smoke Tests: 6 Passed
+Known Defects Reproduced: 1
+Unexpected Failures: 0
+```
+
+The project demonstrates:
+
+- Safe production testing.
+- Playwright automation.
+- JavaScript usage.
+- Page Object Model.
+- Data-Driven Testing.
+- Clear test reporting.
+- Known-defect documentation.
+
+The project is suitable for continued learning, instructor review and inclusion in a QA portfolio.
 
 ---
 
-## 17. Deliverables
+## 18. Recommendations
+
+1. Add valid Waze or Google Maps links to branch locations.
+2. Retest the branches page after the issue is fixed.
+3. Continue using one worker when testing the production website.
+4. Avoid unnecessary repeated executions.
+5. Maintain test data outside the test files.
+6. Keep page locators inside Page Object Model classes.
+7. Use a staging environment for wider automation coverage when available.
+
+---
+
+## 19. Deliverables
 
 The project includes:
 
-- Playwright automation source code
-- Page Object Model classes
-- Data-Driven Testing data
-- Security Verification utility
-- Smoke Test Suite
-- Known Defect Suite
-- HTML test report
-- Failure screenshots
-- Failure traces
-- README documentation
-- Software Test Report
-- Known Defects report
+- Playwright automation code.
+- Page Object Model classes.
+- Data-Driven Testing data.
+- Homepage Smoke Tests.
+- Navigation Tests.
+- Branch map-links test.
+- Security Verification handling.
+- HTML reporting.
+- JSON reporting.
+- README documentation.
+- Software Test Report.
+- Known Defects Report.
+- GitHub repository.
 
 ---
 
-## 18. Approval
+## 20. Approval
 
 | Role | Name | Status |
 |---|---|---|
 | Tester | Ramiah Abu Dayeh | Completed |
 | Instructor Review | Pending | Pending |
-| Organization Review | Pending | Pending |
+| Portfolio Review | Pending | Pending |
 
 ---
 
 **Prepared by:** Ramiah Abu Dayeh  
-**Date:** 18 July 2026
+**Date:** 20 July 2026

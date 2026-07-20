@@ -1,9 +1,4 @@
-// @ts-check
-
 export class BranchesPage {
-  /**
-   * @param {import('@playwright/test').Page} page
-   */
   constructor(page) {
     this.page = page;
 
@@ -25,19 +20,16 @@ export class BranchesPage {
   }
 
   async open() {
-    return await this.page.goto(this.url, {
+    return this.page.goto(this.url, {
       waitUntil: 'domcontentloaded',
-      timeout: 30000,
     });
   }
 
   async getMapLinksCount() {
-    return await this.mapLinks.count();
+    return this.mapLinks.count();
   }
-/**
- * @param {number} index
- */
+
   async getMapLinkHref(index) {
-    return await this.mapLinks.nth(index).getAttribute('href');
+    return this.mapLinks.nth(index).getAttribute('href');
   }
 }

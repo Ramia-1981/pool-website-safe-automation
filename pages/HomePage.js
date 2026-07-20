@@ -1,9 +1,4 @@
-// @ts-check
-
 export class HomePage {
-  /**
-   * @param {import('@playwright/test').Page} page
-   */
   constructor(page) {
     this.page = page;
     this.url = 'https://pool.org.il/';
@@ -24,15 +19,11 @@ export class HomePage {
   }
 
   async open() {
-    return await this.page.goto(this.url, {
+    return this.page.goto(this.url, {
       waitUntil: 'domcontentloaded',
-      timeout: 30000,
     });
   }
 
-  /**
- * @param {string} linkText
- */
   navigationLink(linkText) {
     return this.page
       .locator('a:visible, button:visible')
@@ -40,10 +31,7 @@ export class HomePage {
       .first();
   }
 
-  /**
- * @param {string} linkText
- */
   async getNavigationHref(linkText) {
-    return await this.navigationLink(linkText).getAttribute('href');
+    return this.navigationLink(linkText).getAttribute('href');
   }
 }

@@ -4,13 +4,13 @@ import { skipIfSecurityVerification } from '../utils/security-verification.js';
 
 test.describe('Pool Website - Branch Map Links Tests', () => {
   test(
-    'TC_07 - Branch page contains valid Waze or Google Maps links',
-    async ({ page }, testInfo) => {
+    'Branch page contains valid Waze or Google Maps links',
+    async ({ page }) => {
       const branchesPage = new BranchesPage(page);
 
       const response = await branchesPage.open();
 
-      await skipIfSecurityVerification(page, testInfo);
+      await skipIfSecurityVerification(page);
 
       expect(
         response,
@@ -48,9 +48,16 @@ test.describe('Pool Website - Branch Map Links Tests', () => {
         expect(href).not.toBe('');
         expect(href).not.toBe('#');
 
-        expect(href).toMatch(
-          /waze\.com|google\.com\/maps|maps\.google|goo\.gl\/maps/
-        );
+        const isSupportedMapLink =
+          href.includes('waze.com') ||
+          href.includes('google.com/maps') ||
+          href.includes('maps.google') ||
+          href.includes('goo.gl/maps');
+
+        expect(
+          isSupportedMapLink,
+          'Map link should use Waze or Google Maps'
+        ).toBeTruthy();
       }
     }
   );

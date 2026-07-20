@@ -1,68 +1,24 @@
 # Pool Website Safe Automation
 
-A professional, safe, and non-destructive UI automation testing project for the Pool website, developed with Playwright and JavaScript.
+A Playwright automation project created independently for learning, practice, and portfolio development.
 
-The project validates public website functionality without submitting forms, creating records, modifying production data, deleting information, or performing load testing.
+This project was not requested by the company and is not an official company project. It was created to apply and strengthen automation testing skills using the public Pool website.
 
-## Project Information
+## Project Overview
 
-| Field | Details |
-|---|---|
-| Project Name | Pool Website Safe Automation |
-| Website Under Test | https://pool.org.il/ |
-| Tester | Ramiah Abu Dayeh |
-| Testing Type | UI Automation Testing |
-| Testing Approach | Black Box Testing |
-| Automation Framework | Playwright |
-| Programming Language | JavaScript |
-| Browser | Chromium |
-| Development Environment | Visual Studio Code |
-| Architecture | Page Object Model |
-| Test Design | Data-Driven Testing |
-| Execution Mode | Sequential |
-| Workers | 1 |
+The project contains safe, read-only UI tests for selected public areas of the Pool website.
 
-## Project Objectives
+The automation does not submit forms, log in to customer accounts, purchase or cancel policies, modify production data, or attempt to bypass website security controls.
 
-The main objectives of this project are:
+## Technologies
 
-- Validate that the public website loads successfully.
-- Verify that important homepage components are visible.
-- Validate the availability and integrity of internal navigation links.
-- Detect missing Waze or Google Maps navigation links on the branches page.
-- prevent false failures caused by website Security Verification.
-- Produce clear HTML reports, screenshots, traces, and technical evidence.
-- Perform automation safely without changing production data.
-
-## Safety Scope
-
-This project contains read-only and non-destructive automated tests.
-
-The automation does not:
-
-- Submit forms.
-- Purchase or cancel insurance policies.
-- Log in with customer accounts.
-- Create, update, or delete production data.
-- Upload files.
-- Perform payments.
-- Execute load or stress testing.
-- Attempt to bypass website security controls.
-
-Only public UI elements, links, page responses, and visible content are validated.
-
-## Technologies and Practices
-
-- Playwright Test
-- JavaScript ES Modules
+- Playwright
+- JavaScript
+- Chromium
+- Visual Studio Code
 - Page Object Model
 - Data-Driven Testing
-- HTML Reporting
-- Screenshot on failure
-- Trace retention on failure
-- Conditional Security Verification detection
-- Expected-failure handling for known defects
-- Sequential execution with one worker
+- HTML and JSON reporting
 
 ## Project Structure
 
@@ -76,6 +32,10 @@ pool-website-safe-automation/
 │   ├── HomePage.js
 │   └── BranchesPage.js
 │
+├── reports/
+│   ├── STR-Report.md
+│   └── Known-Defects.md
+│
 ├── tests/
 │   ├── pool-homepage.spec.js
 │   ├── pool-navigation.spec.js
@@ -87,4 +47,230 @@ pool-website-safe-automation/
 ├── playwright.config.js
 ├── package.json
 ├── package-lock.json
+├── .gitignore
 └── README.md
+```
+
+## Test Coverage
+
+### Homepage Tests
+
+- Homepage loads successfully
+- Main navigation items are visible
+- Header action buttons are visible
+
+### Navigation Tests
+
+The navigation tests use data stored in:
+
+```text
+data/navigationData.js
+```
+
+The following links are validated:
+
+- Frequently Asked Questions
+- Branches and Service Centers
+- Existing Policy Cancellation
+
+Each link is checked to confirm that:
+
+- It is visible
+- It contains an `href`
+- The `href` is not empty
+- The `href` is not only `#`
+- The destination remains inside the `pool.org.il` domain
+
+### Branch Map Links Test
+
+The branches page is checked for valid navigation links to:
+
+- Waze
+- Google Maps
+
+The current automated result is:
+
+```text
+Map navigation links found: 0
+```
+
+This issue is documented as a known defect.
+
+## Page Object Model
+
+Page elements and reusable actions are stored inside page classes.
+
+### HomePage.js
+
+Contains:
+
+- Homepage URL
+- Page body locator
+- Personal area button locator
+- Policy check button locator
+- Navigation link methods
+
+### BranchesPage.js
+
+Contains:
+
+- Branches page URL
+- Page heading locator
+- Waze and Google Maps link locators
+- Map-link helper methods
+
+## Data-Driven Testing
+
+Navigation names and link texts are separated from the test logic and stored in:
+
+```text
+data/navigationData.js
+```
+
+This keeps test files cleaner and reduces duplicated code.
+
+## Security Verification Handling
+
+The public website may display a Security Verification page after repeated automated visits.
+
+The project checks the page title and visible text for common Security Verification messages.
+
+When Security Verification is detected, the affected test is skipped.
+
+The automation does not attempt to bypass the website security mechanism.
+
+## Safety
+
+The project performs only safe and non-destructive checks.
+
+It does not:
+
+- Submit forms
+- Log in to customer accounts
+- Purchase insurance
+- Cancel insurance policies
+- Create or update records
+- Delete production data
+- Upload files
+- Perform payments
+- Run load or stress tests
+- Bypass security controls
+
+The Playwright configuration uses one worker and disables parallel execution to reduce traffic on the production website.
+
+## Installation
+
+Install the project dependencies:
+
+```bash
+npm install
+```
+
+Install the Playwright browser:
+
+```bash
+npx playwright install
+```
+
+## Execution
+
+### List all tests without execution
+
+```bash
+npx playwright test --list
+```
+
+### Run the Smoke Suite
+
+```bash
+npm run test:smoke
+```
+
+Current validated result:
+
+```text
+6 passed
+```
+
+### Run the Known Defect Test
+
+```bash
+npm run test:defect
+```
+
+Current validated result:
+
+```text
+Map navigation links found: 0
+1 expected failure detected
+0 unexpected failures
+```
+
+Playwright may display the test as `1 passed` because the expected known defect was reproduced successfully. This does not mean the website functionality passed.
+
+### Open the HTML Report
+
+```bash
+npm run test:report
+```
+
+## Reporting
+
+The project is configured with:
+
+- Console list reporter
+- HTML reporter
+- JSON reporter
+- Screenshot on failure
+- Trace retained on failure
+- Video disabled
+
+Generated execution files are excluded from GitHub through `.gitignore`.
+
+## Current Results
+
+| Suite | Result |
+|---|---:|
+| Smoke Tests | 6 Passed |
+| Known Defect Tests | 1 Known Defect Detected |
+| Unexpected Failures | 0 |
+
+## Known Defect
+
+The branches page currently does not provide detectable Waze or Google Maps navigation links.
+
+Expected result:
+
+```text
+At least one valid Waze or Google Maps link should be available.
+```
+
+Actual result:
+
+```text
+Map navigation links found: 0
+```
+
+More information is available in:
+
+```text
+reports/Known-Defects.md
+```
+
+## Purpose
+
+The purpose of this project is to:
+
+- Practice Playwright automation
+- Apply Page Object Model principles
+- Practice Data-Driven Testing
+- Improve JavaScript automation skills
+- Build a professional QA portfolio
+- Demonstrate safe testing against a public production website
+
+## Author
+
+**Ramiah Abu Dayeh**
+
+QA Manual and Automation Testing  
+Playwright and JavaScript
